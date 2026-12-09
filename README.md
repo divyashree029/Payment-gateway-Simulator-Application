@@ -1,95 +1,113 @@
 # 💳 Payment Gateway Simulator
 
-A backend-focused **Payment Gateway Simulator** built using Java and Spring Boot, inspired by payment platforms like Razorpay and Stripe.
+<p align="center">
+  <strong>A backend-focused payment processing system built with Java 21 and Spring Boot.</strong>
+  <br/>
+  Simulating core payment workflows inspired by platforms like Razorpay and Stripe.
+  <br/><br/>
+  <a href="https://payment-gateway-simulator-application-3.onrender.com/">🚀 Live Demo</a> ·
+  <a href="https://github.com/divyashree029/Payment-gateway-Simulator-Application">📂 GitHub Repository</a>
+</p>
 
-The application simulates the core payment management workflow, allowing users to register, authenticate, create payments, track payment records, and request refunds through secure REST APIs.
-
-It combines Spring Boot REST APIs, JWT-based authentication, role-based authorization, relational database persistence, and a responsive web interface.
-
-> **Note:** This is an educational payment simulation. It does not integrate with real banking systems, payment providers, or process actual monetary transactions.
-
----
-
-## ✨ Key Features
-
-- **User Authentication:** Secure registration and login using JWT authentication.
-- **Role-Based Authorization:** Separate access permissions for Merchant and Admin roles.
-- **Payment Management:** Create, retrieve, and manage payment records.
-- **Payment Tracking:** View paginated payment records.
-- **Refund Management:** Request refunds for eligible successful payments.
-- **Secure Password Storage:** BCrypt password hashing.
-- **Input Validation:** Request validation to ensure data integrity.
-- **Centralized Exception Handling:** Consistent API error responses.
-- **Database Persistence:** MySQL integration with Spring Data JPA and Hibernate.
-- **Local Development:** Docker Compose support for MySQL and file-backed H2 configuration for local development.
-- **Responsive UI:** Simple web interface for interacting with the payment simulator.
+<p align="center">
+  <img src="https://img.shields.io/badge/Java-21-orange?logo=openjdk" />
+  <img src="https://img.shields.io/badge/Spring%20Boot-Backend-6DB33F?logo=springboot" />
+  <img src="https://img.shields.io/badge/Spring%20Security-JWT-6DB33F?logo=springsecurity" />
+  <img src="https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven" />
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker" />
+  <img src="https://img.shields.io/badge/Status-Deployed-success" />
+</p>
 
 ---
 
-## 🛠️ Technology Stack
+## 📌 Overview
+
+The **Payment Gateway Simulator** is a backend-focused application designed to simulate the core operations of a payment management system.
+
+Built using Java and Spring Boot, it provides secure REST APIs for user authentication, payment creation, payment tracking, and refund management.
+
+The application demonstrates practical backend engineering concepts, including:
+
+- RESTful API development
+- JWT-based authentication and authorization
+- Role-based access control
+- Layered application architecture
+- Relational database integration
+- Transaction and payment record management
+- Input validation and centralized exception handling
+
+> **Disclaimer:** This is an educational payment simulation. It does not connect to real banking systems or payment providers and does not process actual monetary transactions.
+
+## ✨ Features
+
+| Feature | Description |
+|---|---|
+| 🔐 Authentication | User registration and login using JWT |
+| 🛡️ Authorization | Role-based access for Merchants and Admins |
+| 💳 Payment Management | Create, retrieve, and manage payment records |
+| 📊 Payment Tracking | Paginated payment retrieval |
+| ↩️ Refund Management | Request refunds for eligible successful payments |
+| 🔒 Password Security | BCrypt password hashing |
+| ✅ Input Validation | Validates incoming API requests |
+| ⚠️ Exception Handling | Centralized and consistent error responses |
+| 🗄️ Database Persistence | Spring Data JPA and Hibernate |
+| 🖥️ Responsive UI | Web interface for interacting with the simulator |
+
+## 🛠️ Tech Stack
 
 | Category | Technologies |
 |---|---|
 | Language | Java 21 |
-| Backend | Spring Boot |
-| API | RESTful APIs |
+| Backend Framework | Spring Boot |
+| API Development | REST APIs |
 | Security | Spring Security, JWT, BCrypt |
 | ORM | Spring Data JPA, Hibernate |
-| Database | MySQL 8, H2 |
+| Databases | MySQL 8, H2, PostgreSQL for Render deployment |
 | Build Tool | Maven |
 | Containerization | Docker, Docker Compose |
 | Frontend | HTML, CSS, JavaScript |
 | Testing | JUnit, Spring Boot Test |
-
----
+| Deployment | Render |
 
 ### Layer Responsibilities
 
 | Layer | Responsibility |
 |---|---|
 | Controller | Handles HTTP requests and API responses |
-| Service | Contains business logic and payment operations |
-| Repository | Performs database operations using Spring Data JPA |
+| Service | Implements business logic and payment operations |
+| Repository | Handles database operations using Spring Data JPA |
 | Entity | Represents database models |
-| DTO | Handles request and response data |
-| Security | Handles JWT authentication and role-based authorization |
-| Exception | Provides centralized exception handling |
-
----
+| DTO | Manages request and response objects |
+| Security | Implements JWT authentication and role-based authorization |
+| Exception | Handles application errors centrally |
 
 ## 🔄 Payment Management Workflow
 
-The application provides an API-driven payment management workflow.
-
 1. A user registers or logs in.
-2. The application authenticates the user and issues a JWT.
-3. The client sends authenticated requests using the JWT.
-4. The payment API validates the request.
-5. The service layer processes the payment management operation.
-6. Payment information is persisted through Spring Data JPA.
-7. The client can retrieve payment records and request eligible refunds.
-
----
+2. The application validates credentials and issues a JWT.
+3. The client includes the JWT in subsequent authenticated requests.
+4. The payment API validates the incoming request.
+5. The service layer executes the requested payment operation.
+6. Payment records are persisted using Spring Data JPA.
+7. Users can retrieve payment records and request eligible refunds.
 
 ## 🔐 Authentication & Authorization
 
-Security is implemented using Spring Security and JSON Web Tokens (JWT).
+Security is implemented using **Spring Security and JSON Web Tokens (JWT)**.
 
-- Users authenticate through registration and login APIs.
-- Passwords are securely hashed using BCrypt.
-- JWT tokens are used to authenticate subsequent requests.
-- Role-based authorization restricts access to protected operations.
+- Secure user registration and login.
+- BCrypt password hashing.
+- JWT-based authentication for protected endpoints.
+- Role-based authorization for restricted operations.
 
-**Available roles:**
+### Available Roles
 
-| Role | Access |
+| Role | Permissions |
 |---|---|
-| MERCHANT | Payment creation and listing |
-| ADMIN | Administrative operations |
+| `MERCHANT` | Payment creation and listing |
+| `ADMIN` | Administrative operations |
 
-New registrations are assigned the MERCHANT role.
-
----
+Newly registered users are assigned the `MERCHANT` role.
 
 ## 🔌 REST API Reference
 
@@ -97,32 +115,30 @@ New registrations are assigned the MERCHANT role.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Authenticate and receive JWT |
-| GET | `/api/auth/me` | Retrieve authenticated user profile |
+| `POST` | `/api/auth/register` | Register a new user |
+| `POST` | `/api/auth/login` | Authenticate and receive JWT |
+| `GET` | `/api/auth/me` | Retrieve authenticated user profile |
 
 ### Payment APIs
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/payments` | Create a payment |
-| GET | `/api/payments` | Retrieve paginated payments |
-| GET | `/api/payments/{id}` | Retrieve payment by ID |
-| PUT | `/api/payments/{id}/status` | Update payment status |
-| POST | `/api/payments/{id}/refunds` | Request a refund |
+| `POST` | `/api/payments` | Create a payment |
+| `GET` | `/api/payments` | Retrieve paginated payments |
+| `GET` | `/api/payments/{id}` | Retrieve payment by ID |
+| `PUT` | `/api/payments/{id}/status` | Update payment status |
+| `POST` | `/api/payments/{id}/refunds` | Request a refund |
 
-**Authentication:** Protected endpoints require a valid JWT token.
+**Authorization:** Protected endpoints require a valid JWT token.
 
----
-
-## ⚙️ Getting Started
+## 🚀 Getting Started
 
 ### Prerequisites
 
-Make sure you have the following installed:
+Make sure you have:
 
 - Java 21 or later
-- Maven (or use the included Maven wrapper)
+- Maven or Maven Wrapper
 - Git
 - Docker Desktop (for MySQL setup)
 
@@ -130,9 +146,6 @@ Make sure you have the following installed:
 
 ```bash
 git clone https://github.com/divyashree029/Payment-gateway-Simulator-Application.git
-```
-
-```bash
 cd Payment-gateway-Simulator-Application
 ```
 
@@ -160,7 +173,7 @@ Start the MySQL container:
 docker compose up -d
 ```
 
-Start the Spring Boot application:
+Run the Spring Boot application:
 
 **Windows:**
 
@@ -173,36 +186,69 @@ mvnw.cmd spring-boot:run
 ```bash
 ./mvnw spring-boot:run
 ```
----
 
-## 🔒 Configuration & Security Notes
+## ☁️ Deployment
 
-For local development, the Docker Compose file contains the MySQL development credentials.
+The application is deployed using **Render**.
 
-For other environments:
+- **Backend:** Spring Boot application running as a Render Web Service.
+- **Database:** Render PostgreSQL.
+- **Runtime:** Docker.
+- **Configuration:** Environment variables for database connectivity and JWT security.
 
-- Configure database credentials through environment variables.
-- Set `DB_PASSWORD` according to your database configuration.
-- Configure a private, sufficiently long `JWT_SECRET`.
-- Never commit production credentials, secrets, or sensitive configuration files.
+### Live Application
 
----
+🔗 https://payment-gateway-simulator-application-3.onrender.com/
+
+> The free Render PostgreSQL database is intended for testing and prototyping and has a limited lifetime. Availability of the live application depends on the hosting service and database.
+
+## ⚙️ Configuration & Security
+
+Application configuration is managed through environment variables.
+
+| Variable | Purpose |
+|---|---|
+| `SPRING_DATASOURCE_URL` | JDBC database connection URL |
+| `DB_USER` | Database username |
+| `DB_PASSWORD` | Database password |
+| `JWT_SECRET` | Secret key used for JWT signing |
+| `PORT` | Application server port provided by Render |
+
+**Security best practices:**
+
+- Never commit database credentials or JWT secrets.
+- Use strong, randomly generated JWT secrets.
+- Store sensitive configuration in deployment environment variables.
+- Avoid exposing production credentials in logs or source code.
+
+## 📸 Application Screenshots
+
+Screenshots of the deployed application will be added here.
+
+<!--
+Create a screenshots folder in the repository and add your actual application screenshots.
+
+Example:
+
+![Application Overview](screenshots/home.png)
+![Features](screenshots/features.png)
+![Payment Workflow](screenshots/payment-flow.png)
+![Transaction Management](screenshots/transactions.png)
+-->
 
 ## 🎯 Learning Outcomes
 
-This project helped explore and implement practical backend engineering concepts:
+Through this project, I explored and implemented:
 
 - Designing RESTful APIs using Spring Boot.
-- Implementing JWT-based authentication.
+- Implementing JWT authentication and authorization.
 - Understanding Spring Security and role-based access control.
-- Structuring applications using layered architecture.
+- Applying layered architecture and separation of concerns.
 - Integrating relational databases using Spring Data JPA.
-- Managing transactions and persistent payment records.
-- Implementing centralized exception handling and validation.
-- Running database services using Docker Compose.
-- Writing and executing backend tests.
-
----
+- Managing persistent payment records.
+- Implementing centralized exception handling and request validation.
+- Containerizing applications and databases using Docker.
+- Deploying a backend application using Render.
 
 ## 👩‍💻 Author
 
@@ -210,4 +256,6 @@ This project helped explore and implement practical backend engineering concepts
 
 ---
 
-⭐ If you find this project interesting, consider giving the repository a star!
+<p align="center">
+  ⭐ If you find this project interesting, consider giving the repository a star!
+</p>
