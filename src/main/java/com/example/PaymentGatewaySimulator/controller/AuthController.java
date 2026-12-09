@@ -7,6 +7,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.example.PaymentGatewaySimulator.dto.AuthResponse;
 import com.example.PaymentGatewaySimulator.dto.LoginRequest;
+import com.example.PaymentGatewaySimulator.dto.ProfileResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -38,5 +41,11 @@ public class AuthController {
         return ResponseEntity.ok(
                 new AuthResponse(token)
         );
+    }
+
+    @PreAuthorize("isAuthenticated()")
+    @GetMapping("/me")
+    public ResponseEntity<ProfileResponse> profile(Authentication authentication) {
+        return ResponseEntity.ok(authService.getProfile(authentication.getName()));
     }
 }

@@ -1,6 +1,7 @@
 package com.example.PaymentGatewaySimulator.service;
 
 import com.example.PaymentGatewaySimulator.dto.RegisterRequest;
+import com.example.PaymentGatewaySimulator.dto.ProfileResponse;
 import com.example.PaymentGatewaySimulator.entity.User;
 import com.example.PaymentGatewaySimulator.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -53,8 +54,8 @@ public class AuthService {
                         )
                 )
 
-                // 4. Default role
-                .role("USER")
+                // New accounts can use the simulator's merchant payment APIs.
+                .role("MERCHANT")
                 .build();
 
         // 5. Save user to database
@@ -79,5 +80,12 @@ public class AuthService {
                 user.getUsername(),
                 user.getRole()
         );
+    }
+
+    public ProfileResponse getProfile(String username) {
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new IllegalStateException("Authenticated user not found"));
+
+        return new ProfileResponse(user.getUsername(), user.getRole());
     }
 }

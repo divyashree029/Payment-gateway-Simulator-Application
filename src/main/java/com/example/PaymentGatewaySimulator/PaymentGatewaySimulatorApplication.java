@@ -10,5 +10,4 @@ public class PaymentGatewaySimulatorApplication {
 
         SpringApplication.run(PaymentGatewaySimulatorApplication.class, args);
     }
-
 }

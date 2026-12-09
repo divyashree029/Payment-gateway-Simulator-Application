@@ -1,115 +1,74 @@
-# 💳 Payment Gateway Simulator
+# Payment Gateway Simulator
 
-A secure backend application built using **Spring Boot** that simulates the lifecycle of an online payment gateway. The project demonstrates payment processing, JWT authentication, validation, exception handling, and RESTful API development without integrating a real payment provider.
+A Spring Boot application and responsive web interface for exploring a simulated payment lifecycle. It uses JWT authentication and a database-backed API; no real payment provider is contacted and no real money is moved.
 
----
-
-## 📸 Project Preview
-
-![Payment Gateway Simulator](images/readme-preview.png)
-
----
 ## Features
 
-- User Authentication using Spring Security & JWT
-- Create a Payment
-- Fetch Payment by ID
-- Fetch All Payments
-- Update Payment Status
-- Delete Payment
-- DTO Validation
-- Global Exception Handling
-- Transaction ID Generation
-- RESTful APIs
-- MySQL Database Integration
-- Docker Compose for MySQL
+- Landing page, registration, and login
+- Authenticated payment dashboard and paginated payment list
+- Create and inspect payments
+- Request refunds for eligible successful payments
+- Responsive layout for desktop and mobile
+- JWT authentication, BCrypt password hashing, validation, and centralized API errors
+- MySQL with Docker Compose for local development
 
----
+## Stack
 
-## 🛠️ Tech Stack
+- Java 21, Spring Boot, Spring Security, Spring Data JPA, Maven
+- MySQL 8 (development/test coverage also uses H2)
+- Plain HTML, CSS, and JavaScript served by Spring Boot
 
-### Backend
-- Java 17
-- Spring Boot
-- Spring Security
-- Spring Data JPA (Hibernate)
-- Maven
+## Run locally
 
-### Database
-- MySQL
+### Persistent local database without Docker
 
-### Security
-- JWT Authentication
-- BCrypt Password Encoder
+Run the app with its file-backed H2 profile. Database files are stored under `data/` and remain there across app restarts:
 
-### Tools
-- IntelliJ IDEA
-- Postman
-- Docker
-- Git
-- GitHub
-
----
-
-## 📂 Project Structure
-
-```
-src
- ├── controller
- ├── service
- ├── repository
- ├── entity
- ├── dto
- ├── mapper
- ├── exception
- ├── config
- ├── util
- └── enums
+```sh
+mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
 ```
 
----
+On macOS/Linux, use `./mvnw spring-boot:run -Dspring-boot.run.profiles=local`.
 
-## 📌 API Endpoints
+### MySQL with Docker
 
-| Method | Endpoint | Description |
-|---------|----------|-------------|
-| POST | /payments | Create Payment |
-| GET | /payments | Get All Payments |
-| GET | /payments/{id} | Get Payment by ID |
-| PUT | /payments/{id} | Update Payment |
-| DELETE | /payments/{id} | Delete Payment |
+Alternatively, start MySQL using Docker Desktop:
 
----
+```sh
+docker compose up -d
+mvnw.cmd spring-boot:run
+```
 
-## 🔒 Security
+The Compose service keeps MySQL data in the persistent `mysql-data` volume. Open [http://localhost:8080](http://localhost:8080), create an account, and log in.
 
-- JWT Authentication
-- Password Encryption using BCrypt
-- Protected REST APIs
-- Stateless Authentication
+MySQL is configured for `localhost:3307`, database `payment_gateway`, and the `root` password used by `docker-compose.yml`. Set `DB_PASSWORD` if your local database uses a different password. Set `JWT_SECRET` to a private, sufficiently long secret outside local development.
 
----
+Set `JWT_SECRET` to a private, sufficiently long secret outside local development. Run the test suite with `./mvnw test` (Windows: `mvnw.cmd test`). Tests use an in-memory H2 database and do not require Docker or MySQL.
 
-## 🗄️ Database
+## API
 
-- MySQL
-- Spring Data JPA
-- Hibernate ORM
+| Method | Endpoint | Purpose |
+|---|---|---|
+| POST | `/api/auth/register` | Register with a username and password |
+| POST | `/api/auth/login` | Log in and receive a JWT |
+| GET | `/api/auth/me` | Get the authenticated account profile |
+| POST | `/api/payments` | Create a payment (Merchant/Admin role) |
+| GET | `/api/payments` | Get a paginated payment list (Merchant/Admin role) |
+| GET | `/api/payments/{id}` | Get a payment by ID |
+| PUT | `/api/payments/{id}/status` | Update a payment status (Merchant/Admin role) |
+| POST | `/api/payments/{id}/refunds` | Request a refund |
 
----
-<<<<<<< HEAD
+The current API does not expose refund-history, webhook, merchant-management, or admin-dashboard endpoints. New registrations receive the `MERCHANT` role so they can use the simulator's payment creation and listing APIs. Administrative operations remain limited to `ADMIN` accounts.
 
-## 💡 Why This Project?
+## Project layout
 
-Modern payment systems demand security, scalability, and reliability.
-
-This project demonstrates how those concepts can be implemented using Spring Boot while following clean architecture and RESTful design principles.
-
-It serves as a foundation for building enterprise-grade payment solutions and will continue evolving with additional production-ready features.
-
----
-
-Happy Coding! 🚀
-=======
-
->>>>>>> f927e02 (feat: add payment refund system)
+```text
+src/main/java/       Spring Boot API
+src/main/resources/
+  static/            Web interface
+  application.properties
+  application-local.properties
+src/test/            Application tests and H2 test configuration
+docker-compose.yml   Local MySQL service
+data/                File-backed local H2 database (git-ignored)
+```
