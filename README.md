@@ -1,4 +1,4 @@
-# 💳 Payment Gateway Simulator
+<img width="1902" height="890" alt="image" src="https://github.com/user-attachments/assets/5672488e-cc2c-430c-a9bd-d7d5e3c94712" /># 💳 Payment Gateway Simulator
 
 <p align="center">
   <strong>A backend-focused payment processing system built with Java 21 and Spring Boot.</strong>
@@ -7,15 +7,6 @@
   <br/><br/>
   <a href="https://payment-gateway-simulator-application-3.onrender.com/">🚀 Live Demo</a> ·
   <a href="https://github.com/divyashree029/Payment-gateway-Simulator-Application">📂 GitHub Repository</a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Java-21-orange?logo=openjdk" />
-  <img src="https://img.shields.io/badge/Spring%20Boot-Backend-6DB33F?logo=springboot" />
-  <img src="https://img.shields.io/badge/Spring%20Security-JWT-6DB33F?logo=springsecurity" />
-  <img src="https://img.shields.io/badge/Maven-Build-C71A36?logo=apachemaven" />
-  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker" />
-  <img src="https://img.shields.io/badge/Status-Deployed-success" />
 </p>
 
 ---
@@ -223,18 +214,11 @@ Application configuration is managed through environment variables.
 
 ## 📸 Application Screenshots
 
-Screenshots of the deployed application will be added here.
-
-<!--
-Create a screenshots folder in the repository and add your actual application screenshots.
-
-Example:
-
-![Application Overview](screenshots/home.png)
-![Features](screenshots/features.png)
-![Payment Workflow](screenshots/payment-flow.png)
-![Transaction Management](screenshots/transactions.png)
--->
+<img width="1902" height="947" alt="image" src="https://github.com/user-attachments/assets/c655e5f2-5eb9-40a3-b674-8c37176123e7" />
+<img width="1902" height="890" alt="image" src="https://github.com/user-attachments/assets/654bc1d0-0da7-460c-8b95-309e9eb0479a" />
+<img width="1912" height="893" alt="image" src="https://github.com/user-attachments/assets/240fdeb8-d54e-43cf-be09-6d0c75e5b149" />
+<img width="1908" height="943" alt="image" src="https://github.com/user-attachments/assets/6d682ca9-7b87-4c45-b76e-e6ba55640d22" />
+<img width="1908" height="945" alt="image" src="https://github.com/user-attachments/assets/41d63105-42d8-43ab-818a-23377c49cf76" />
 
 ## 🎯 Learning Outcomes
 
