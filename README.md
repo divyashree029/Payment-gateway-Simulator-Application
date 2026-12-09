@@ -1,4 +1,4 @@
-## 💳 Payment Gateway Simulator
+<h1 align="center">💳 Payment Gateway Simulator</h1>
 
 <p align="center">
   <strong>A backend-focused payment processing system built with Java 21 and Spring Boot.</strong>
