@@ -1,90 +1,213 @@
-# Payment Gateway Simulator
+# 💳 Payment Gateway Simulator
 
-A Spring Boot application and responsive web interface for exploring a simulated payment lifecycle. It uses JWT authentication and a database-backed API; no real payment provider is contacted and no real money is moved.
+A backend-focused **Payment Gateway Simulator** built using Java and Spring Boot, inspired by payment platforms like Razorpay and Stripe.
 
-## Features
+The application simulates the core payment management workflow, allowing users to register, authenticate, create payments, track payment records, and request refunds through secure REST APIs.
 
-- Landing page, registration, and login
-- Authenticated payment dashboard and paginated payment list
-- Create and inspect payments
-- Request refunds for eligible successful payments
-- Responsive layout for desktop and mobile
-- JWT authentication, BCrypt password hashing, validation, and centralized API errors
-- PostgreSQL with Docker Compose for local development and Render deployment
+It combines Spring Boot REST APIs, JWT-based authentication, role-based authorization, relational database persistence, and a responsive web interface.
 
-## Stack
+> **Note:** This is an educational payment simulation. It does not integrate with real banking systems, payment providers, or process actual monetary transactions.
 
-- Java 21, Spring Boot, Spring Security, Spring Data JPA, Maven
-- PostgreSQL 16 (development/test coverage also uses H2)
-- Plain HTML, CSS, and JavaScript served by Spring Boot
+---
 
-## Run locally
+## ✨ Key Features
 
-### Persistent local database without Docker
+- **User Authentication:** Secure registration and login using JWT authentication.
+- **Role-Based Authorization:** Separate access permissions for Merchant and Admin roles.
+- **Payment Management:** Create, retrieve, and manage payment records.
+- **Payment Tracking:** View paginated payment records.
+- **Refund Management:** Request refunds for eligible successful payments.
+- **Secure Password Storage:** BCrypt password hashing.
+- **Input Validation:** Request validation to ensure data integrity.
+- **Centralized Exception Handling:** Consistent API error responses.
+- **Database Persistence:** MySQL integration with Spring Data JPA and Hibernate.
+- **Local Development:** Docker Compose support for MySQL and file-backed H2 configuration for local development.
+- **Responsive UI:** Simple web interface for interacting with the payment simulator.
 
-Run the app with its file-backed H2 profile. Database files are stored under `data/` and remain there across app restarts:
+---
 
-```sh
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Language | Java 21 |
+| Backend | Spring Boot |
+| API | RESTful APIs |
+| Security | Spring Security, JWT, BCrypt |
+| ORM | Spring Data JPA, Hibernate |
+| Database | MySQL 8, H2 |
+| Build Tool | Maven |
+| Containerization | Docker, Docker Compose |
+| Frontend | HTML, CSS, JavaScript |
+| Testing | JUnit, Spring Boot Test |
+
+---
+
+### Layer Responsibilities
+
+| Layer | Responsibility |
+|---|---|
+| Controller | Handles HTTP requests and API responses |
+| Service | Contains business logic and payment operations |
+| Repository | Performs database operations using Spring Data JPA |
+| Entity | Represents database models |
+| DTO | Handles request and response data |
+| Security | Handles JWT authentication and role-based authorization |
+| Exception | Provides centralized exception handling |
+
+---
+
+## 🔄 Payment Management Workflow
+
+The application provides an API-driven payment management workflow.
+
+1. A user registers or logs in.
+2. The application authenticates the user and issues a JWT.
+3. The client sends authenticated requests using the JWT.
+4. The payment API validates the request.
+5. The service layer processes the payment management operation.
+6. Payment information is persisted through Spring Data JPA.
+7. The client can retrieve payment records and request eligible refunds.
+
+---
+
+## 🔐 Authentication & Authorization
+
+Security is implemented using Spring Security and JSON Web Tokens (JWT).
+
+- Users authenticate through registration and login APIs.
+- Passwords are securely hashed using BCrypt.
+- JWT tokens are used to authenticate subsequent requests.
+- Role-based authorization restricts access to protected operations.
+
+**Available roles:**
+
+| Role | Access |
+|---|---|
+| MERCHANT | Payment creation and listing |
+| ADMIN | Administrative operations |
+
+New registrations are assigned the MERCHANT role.
+
+---
+
+## 🔌 REST API Reference
+
+### Authentication APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate and receive JWT |
+| GET | `/api/auth/me` | Retrieve authenticated user profile |
+
+### Payment APIs
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/payments` | Create a payment |
+| GET | `/api/payments` | Retrieve paginated payments |
+| GET | `/api/payments/{id}` | Retrieve payment by ID |
+| PUT | `/api/payments/{id}/status` | Update payment status |
+| POST | `/api/payments/{id}/refunds` | Request a refund |
+
+**Authentication:** Protected endpoints require a valid JWT token.
+
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- Java 21 or later
+- Maven (or use the included Maven wrapper)
+- Git
+- Docker Desktop (for MySQL setup)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/divyashree029/Payment-gateway-Simulator-Application.git
+```
+
+```bash
+cd Payment-gateway-Simulator-Application
+```
+
+### 2. Run Using H2 Database
+
+The application supports a file-backed H2 database for local development.
+
+**Windows:**
+
+```bash
 mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
 ```
 
-On macOS/Linux, use `./mvnw spring-boot:run -Dspring-boot.run.profiles=local`.
+**macOS / Linux:**
 
-### PostgreSQL with Docker
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+```
 
-Start PostgreSQL using Docker Desktop:
+### 3. Run Using MySQL with Docker
 
-```sh
+Start the MySQL container:
+
+```bash
 docker compose up -d
+```
+
+Start the Spring Boot application:
+
+**Windows:**
+
+```bash
 mvnw.cmd spring-boot:run
 ```
 
-The Compose service keeps database data in the persistent `postgres-data` volume. Open [http://localhost:8080](http://localhost:8080), create an account, and log in.
+**macOS / Linux:**
 
-The application accepts `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`; local PostgreSQL defaults are `localhost:5432` and database/user `payment_gateway`. The Compose-only development password is `root`. Set `JWT_SECRET` to a private, sufficiently long secret outside local development.
-
-Run the test suite with `./mvnw test` (Windows: `mvnw.cmd test`). Tests use an in-memory H2 database and do not require Docker or PostgreSQL.
-
-## Deploy to Render
-
-The Dockerfile builds the Spring Boot application and its static frontend as one Render Web Service. Create a Render PostgreSQL database and a Docker Web Service from this repository, in the same region. Configure the web service environment with:
-
-| Key | Value |
-|---|---|
-| `DB_HOST` | Render PostgreSQL internal hostname |
-| `DB_PORT` | PostgreSQL internal port (usually `5432`) |
-| `DB_NAME` | Render PostgreSQL database name |
-| `DB_USER` | Render PostgreSQL username |
-| `DB_PASSWORD` | Render PostgreSQL password |
-| `JWT_SECRET` | A newly generated, strong random secret |
-
-Render supplies `PORT` to the web service; the application listens on it automatically. Never set `JWT_SECRET` to the development fallback in a deployed service, and do not commit database credentials. Use the database's **internal** hostname for a service in the same Render region. Deployments use `ddl-auto=update`; use managed backups and migrations before evolving production schemas.
-
-## API
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/api/auth/register` | Register with a username and password |
-| POST | `/api/auth/login` | Log in and receive a JWT |
-| GET | `/api/auth/me` | Get the authenticated account profile |
-| POST | `/api/payments` | Create a payment (Merchant/Admin role) |
-| GET | `/api/payments` | Get a paginated payment list (Merchant/Admin role) |
-| GET | `/api/payments/{id}` | Get a payment by ID |
-| PUT | `/api/payments/{id}/status` | Update a payment status (Merchant/Admin role) |
-| POST | `/api/payments/{id}/refunds` | Request a refund |
-
-The current API does not expose refund-history, webhook, merchant-management, or admin-dashboard endpoints. New registrations receive the `MERCHANT` role so they can use the simulator's payment creation and listing APIs. Administrative operations remain limited to `ADMIN` accounts.
-
-## Project layout
-
-```text
-src/main/java/       Spring Boot API
-src/main/resources/
-  static/            Web interface
-  application.properties
-  application-local.properties
-src/test/            Application tests and H2 test configuration
-docker-compose.yml   Local PostgreSQL service
-Dockerfile           Render Docker Web Service build
-data/                File-backed local H2 database (git-ignored)
+```bash
+./mvnw spring-boot:run
 ```
+---
+
+## 🔒 Configuration & Security Notes
+
+For local development, the Docker Compose file contains the MySQL development credentials.
+
+For other environments:
+
+- Configure database credentials through environment variables.
+- Set `DB_PASSWORD` according to your database configuration.
+- Configure a private, sufficiently long `JWT_SECRET`.
+- Never commit production credentials, secrets, or sensitive configuration files.
+
+---
+
+## 🎯 Learning Outcomes
+
+This project helped explore and implement practical backend engineering concepts:
+
+- Designing RESTful APIs using Spring Boot.
+- Implementing JWT-based authentication.
+- Understanding Spring Security and role-based access control.
+- Structuring applications using layered architecture.
+- Integrating relational databases using Spring Data JPA.
+- Managing transactions and persistent payment records.
+- Implementing centralized exception handling and validation.
+- Running database services using Docker Compose.
+- Writing and executing backend tests.
+
+---
+
+## 👩‍💻 Author
+
+**T C Divya Shree**
+
+---
+
+⭐ If you find this project interesting, consider giving the repository a star!
