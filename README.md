@@ -1,4 +1,4 @@
-<img width="1902" height="890" alt="image" src="https://github.com/user-attachments/assets/5672488e-cc2c-430c-a9bd-d7d5e3c94712" /># 💳 Payment Gateway Simulator
+## 💳 Payment Gateway Simulator
 
 <p align="center">
   <strong>A backend-focused payment processing system built with Java 21 and Spring Boot.</strong>
