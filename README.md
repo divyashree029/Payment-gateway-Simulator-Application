@@ -10,12 +10,12 @@ A Spring Boot application and responsive web interface for exploring a simulated
 - Request refunds for eligible successful payments
 - Responsive layout for desktop and mobile
 - JWT authentication, BCrypt password hashing, validation, and centralized API errors
-- MySQL with Docker Compose for local development
+- PostgreSQL with Docker Compose for local development and Render deployment
 
 ## Stack
 
 - Java 21, Spring Boot, Spring Security, Spring Data JPA, Maven
-- MySQL 8 (development/test coverage also uses H2)
+- PostgreSQL 16 (development/test coverage also uses H2)
 - Plain HTML, CSS, and JavaScript served by Spring Boot
 
 ## Run locally
@@ -30,20 +30,35 @@ mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=local"
 
 On macOS/Linux, use `./mvnw spring-boot:run -Dspring-boot.run.profiles=local`.
 
-### MySQL with Docker
+### PostgreSQL with Docker
 
-Alternatively, start MySQL using Docker Desktop:
+Start PostgreSQL using Docker Desktop:
 
 ```sh
 docker compose up -d
 mvnw.cmd spring-boot:run
 ```
 
-The Compose service keeps MySQL data in the persistent `mysql-data` volume. Open [http://localhost:8080](http://localhost:8080), create an account, and log in.
+The Compose service keeps database data in the persistent `postgres-data` volume. Open [http://localhost:8080](http://localhost:8080), create an account, and log in.
 
-MySQL is configured for `localhost:3307`, database `payment_gateway`, and the `root` password used by `docker-compose.yml`. Set `DB_PASSWORD` if your local database uses a different password. Set `JWT_SECRET` to a private, sufficiently long secret outside local development.
+The application accepts `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`; local PostgreSQL defaults are `localhost:5432` and database/user `payment_gateway`. The Compose-only development password is `root`. Set `JWT_SECRET` to a private, sufficiently long secret outside local development.
 
-Set `JWT_SECRET` to a private, sufficiently long secret outside local development. Run the test suite with `./mvnw test` (Windows: `mvnw.cmd test`). Tests use an in-memory H2 database and do not require Docker or MySQL.
+Run the test suite with `./mvnw test` (Windows: `mvnw.cmd test`). Tests use an in-memory H2 database and do not require Docker or PostgreSQL.
+
+## Deploy to Render
+
+The Dockerfile builds the Spring Boot application and its static frontend as one Render Web Service. Create a Render PostgreSQL database and a Docker Web Service from this repository, in the same region. Configure the web service environment with:
+
+| Key | Value |
+|---|---|
+| `DB_HOST` | Render PostgreSQL internal hostname |
+| `DB_PORT` | PostgreSQL internal port (usually `5432`) |
+| `DB_NAME` | Render PostgreSQL database name |
+| `DB_USER` | Render PostgreSQL username |
+| `DB_PASSWORD` | Render PostgreSQL password |
+| `JWT_SECRET` | A newly generated, strong random secret |
+
+Render supplies `PORT` to the web service; the application listens on it automatically. Never set `JWT_SECRET` to the development fallback in a deployed service, and do not commit database credentials. Use the database's **internal** hostname for a service in the same Render region. Deployments use `ddl-auto=update`; use managed backups and migrations before evolving production schemas.
 
 ## API
 
@@ -69,6 +84,7 @@ src/main/resources/
   application.properties
   application-local.properties
 src/test/            Application tests and H2 test configuration
-docker-compose.yml   Local MySQL service
+docker-compose.yml   Local PostgreSQL service
+Dockerfile           Render Docker Web Service build
 data/                File-backed local H2 database (git-ignored)
 ```

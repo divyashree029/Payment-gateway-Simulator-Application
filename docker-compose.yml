@@ -1,15 +1,16 @@
-version: '3.8'  #Docker Compose version.
-services:  #Every application consists of services..for now mySQL..later springboot,kafka
-  mysql:
-    image: mysql:8   #Download official MySQL Version 8
-    container_name: payment-mysql
-    restart: always   #Whenever Docker restarts,MySQL starts automatically
+services:
+  postgres:
+    image: postgres:16
+    container_name: payment-postgres
+    restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: payment_gateway
+      POSTGRES_DB: payment_gateway
+      POSTGRES_USER: payment_gateway
+      POSTGRES_PASSWORD: root
     ports:
-      - "3307:3306"   #springboot port:docker container port
+      - "5432:5432"
     volumes:
-      - mysql-data:/var/lib/mysql   #persistent database
+      - postgres-data:/var/lib/postgresql/data
+
 volumes:
-  mysql-data:
+  postgres-data:
